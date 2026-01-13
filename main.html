@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enjoy Typing</title>
+</head>
+
+<style>
+  
+  body{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(to bottom, #0A0F1A,#0A0F3A);
+  }
+
+  .heading{
+    font-family: monospace;
+    font-size: 20px;
+    color: skyblue;
+    padding-bottom: 20px;
+  }
+
+  canvas{
+    background: #000009;
+    border-radius: 10px;
+    box-shadow: 0 0 10px skyblue;
+  }
+
+</style>
+
+<body>
+
+  <p class="heading">For the Typing Enthusiasts</p>
+  <canvas id="vis"></canvas>
+
+  <script>
+    
+    let canvas = document.getElementById("vis");
+    let ctx = canvas.getContext('2d');
+    canvas.height = window.outerHeight - 300;
+    canvas.width = window.innerWidth - 50;
+    const jump = 1;
+    const decay = 0.95;
+    const keys = 'ab[]cd()ef34gh78ij{}kl+=mn56op@#qr$%stuvwxyz,./;:1290-_?><`~!^&*'.split('');
+    barWidth = (canvas.width/keys.length) - 10;
+    barHeight = -0.5;
+    maxHeight = -canvas.height + 100;
+    barCount = keys.length;
+    spacing = (canvas.width - (40 + (barCount * barWidth)))/(barCount - 1) + barWidth;
+    bars = []
+
+    for(let i = 0; i < barCount; i++){
+      bars.push(barHeight);
+    }
+
+    function animate(){
+
+      let x = 0;
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = "skyblue";
+      ctx.shadowColor = "cyan";
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+
+      for(let i = 0; i < barCount; i++){
+
+        x += spacing;    
+        ctx.fillRect(x,canvas.height - 20,barWidth,bars[i]);
+
+      }
+
+      for(let i = 0; i < bars.length; i++){
+        if(bars[i] > -0.5){
+          continue
+        }else{
+          bars[i] *= decay;          
+        }
+      }
+
+      requestAnimationFrame(animate);
+
+    }
+
+    animate();
+
+    window.addEventListener('keydown', e => {
+      if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+      }
+      const k = e.key.toLowerCase();
+      const index = keys.indexOf(k);
+      if (index !== -1) {
+        bars[index] = maxHeight;
+      }
+    });
+
+
+  </script>
+
+</body>
+</html>
